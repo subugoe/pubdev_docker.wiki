@@ -47,3 +47,22 @@ Obviously you could still do everything in one single step:
 `$ docker build --no-cache --tag pubdev_librecat --force-rm -f Dockerfile_Full .`
 
 _**NOTE**_: Remember to change the **MYSQL_PASSWORD** and/or **MYSQL_ROOT_PASSWORD** to something else before you put the bundle online.
+
+## Permanent data import
+once you imported your data into database and created indexes as well, you make sure you do not need to redo the step every time you restart your bundle. For that you need to edit `docker-entrypoint.sh` file and comment out these lines:
+
+`$ vi docker-entrypoint.sh`
+
+`#  mysql -u $MYSQL_USERNAME --password=$MYSQL_ROOT_PASSWORD -h mysqldb < mysql-init.sql`
+
+`# ./index.sh drop`
+
+`# ./index.sh create`
+
+Now you need to make sure, that you run this new file instead of the one contained in your container:
+
+`$ vi docker-compose.yml`
+
+`volumes:`
+
+`  - "/path/to/local/deposit/docker-entrypoint.sh:/srv/LibreCat/entrypoint.sh"`
