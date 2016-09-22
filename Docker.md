@@ -14,14 +14,12 @@ You can take a look at original [compose file references](https://docs.docker.co
 
 Here you may have some tips:
 * To map folders or files from the host system into the container via volumes. What you need is to comment in some lines in `docker-compose.yml` file and make changes according you personal system's settings:
-
-`$ vi docker-compose.yml`
-  
-`volumes:`
-
-`- "/path/to/local/deposit/catmandu.store.yml:/srv/LibreCat/catmandu.store.yml"`
-
-`- "/path/to/local/deposit/views:/srv/LibreCat/views"`
+```
+$ vi docker-compose.yml
+volumes:
+  - "/path/to/local/deposit/catmandu.store.yml:/srv/LibreCat/catmandu.store.yml"
+  - "/path/to/local/deposit/views:/srv/LibreCat/views"
+```
 * If you want to see if the compose-command is running smoothly, you may want to try it once without detaching it:
 
 `$ docker-compose up`
