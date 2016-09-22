@@ -21,7 +21,7 @@ Now you can get everything from the github:
 `$ cd pub_dev`
 
 In this step you need to decide how to proceed.
-##  Develeopment (stepwise)
+##  Development (stepwise)
 In order to make the development faster, we decided to break-apart the Dockerfiles. With this, before you use docker-compose to start the bundle, you need to first create a Base-Image of it:
 
 Note: If you create the Base image under another name, you should just change the From-line in Dockerfile to the proper Image-Name.
