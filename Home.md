@@ -2,21 +2,23 @@
 
 I used different official and unofficial docker-images as template and built my own:
     
-* Java JRE-8 (https://github.com/docker-library/openjdk/tree/89851f0abc3a83cfad5248102f379d6a0bd3951a/8-jre)
-* ongoDB (https://github.com/docker-library/mongo/tree/4bb17b336a05ad85c9bf83b103d21529e27e62f9/3.2)
-* elasticsearch (https://github.com/docker-library/elasticsearch/tree/master/1.7)
-* LibreCat (https://github.com/LibreCat/LibreCat)
-* MySQL 5.5 (https://github.com/docker-library/mysql/tree/f7a67d7634a68d319988ad6f99729bfeaa84ceb2/5.5)
+* [Java JRE-8](https://github.com/docker-library/openjdk/tree/89851f0abc3a83cfad5248102f379d6a0bd3951a/8-jre)
+* [MongoDB](https://github.com/docker-library/mongo/tree/4bb17b336a05ad85c9bf83b103d21529e27e62f9/3.2)[M
+* [elasticsearch 1.x](https://github.com/docker-library/elasticsearch/tree/master/1.7)
+* [LibreCat](https://github.com/LibreCat/LibreCat)
+* [MySQL 5.5](https://github.com/docker-library/mysql/tree/f7a67d7634a68d319988ad6f99729bfeaa84ceb2/5.5)
 
 # Installation
 In order to install the dockerized LibreCat, you need to install docker-engine and docker-compose on your system. There are comprehensive instruction on the homepage of docker itself:
 
-* Install docker: https://docs.docker.com/engine/installation/* 
-* Install docker-compse: https://docs.docker.com/compose/install/
+* [Installing docker](https://docs.docker.com/engine/installation/)
+* [Install docker-compse](https://docs.docker.com/compose/install/)
 
 Now you can get everything from the github:
 
-`$ git clone https://github.com/subugoe/pub_dev`
+`$ git clone https://github.com/subugoe/docker_pubdev`
+
+`$ mv docker_pubdev pub_dev`
 
 `$ cd pub_dev`
 
