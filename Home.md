@@ -27,13 +27,11 @@ In this step you need to decide how to proceed.
 In order to make the development faster, we decided to break-apart the Dockerfiles. With this, before you use docker-compose to start the bundle, you need to first create a Base-Image of it:
 
 _**NOTE**_: If you create the Base image under another name, you should just change the From-line in Dockerfile to the proper Image-Name.
-
-`$ docker build --tag librecat_base --force-rm -f Dockerfile_Base .`
-
-`$ docker build --tag pubdev_librecat --force-rm -f Dockerfile_Dev .`
-
-`$ docker-compose up --detach`
-
+```
+$ docker build --tag librecat_base --force-rm -f Dockerfile_Base .
+$ docker build --tag pubdev_librecat --force-rm -f Dockerfile_Dev .
+$ docker-compose up --detach
+```
 Now, if there would be any changes, you just need to rebuild the last images:
 
 `$ docker build --no-cache --tag pubdev_librecat --force-rm -f Dockerfile_Dev .`
@@ -50,19 +48,15 @@ _**NOTE**_: Remember to change the **MYSQL_PASSWORD** and/or **MYSQL_ROOT_PASSWO
 
 ## Permanent data import
 once you imported your data into database and created indexes as well, you make sure you do not need to redo the step every time you restart your bundle. For that you need to edit `docker-entrypoint.sh` file and comment out these lines:
-
-`$ vi docker-entrypoint.sh`
-
-`#  mysql -u $MYSQL_USERNAME --password=$MYSQL_ROOT_PASSWORD -h mysqldb < mysql-init.sql`
-
-`# ./index.sh drop`
-
-`# ./index.sh create`
-
+```
+$ vi docker-entrypoint.sh
+#  mysql -u $MYSQL_USERNAME --password=$MYSQL_ROOT_PASSWORD -h mysqldb < mysql-init.sql
+# ./index.sh drop
+# ./index.sh create
+```
 Now you need to make sure, that you run this new file instead of the one contained in your container:
-
-`$ vi docker-compose.yml`
-
-`volumes:`
-
-`  - "/path/to/local/deposit/docker-entrypoint.sh:/srv/LibreCat/entrypoint.sh"`
+```
+$ vi docker-compose.yml
+volumes:
+  - "/path/to/local/deposit/docker-entrypoint.sh:/srv/LibreCat/entrypoint.sh"
+```
