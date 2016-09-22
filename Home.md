@@ -30,12 +30,15 @@ Note: If you create the Base image under another name, you should just change th
 
 `$ docker build --tag pubdev_librecat --force-rm -f Dockerfile_Dev .`
 
-`$ docker-compose up`
+`$ docker-compose up --detach`
 
 Now, if there would be any changes, you just need to rebuild the last images:
 
 `$ docker build --no-cache --tag pubdev_librecat --force-rm -f Dockerfile_Dev .`
 
+Remember to kill everything if you are done with:
+
+`$ docker-compose down`
 ## Onetime Run
 Obviously you could still do everything in one single step:
 
@@ -49,7 +52,7 @@ You can take a look at original docker documentation here: https://docs.docker.c
 Here are some simple hints:
 * To access the environment inside docker you use `docker exec` command, like:
 
-`$ docker exec -tiu root pubdev_librecat_1 bash`
+`$ docker exec --tty --interactive --user root pubdev_librecat_1 bash`
 * You can always copy files into container from host system and vice versa:
 
 `$ docker cp myfile.txt pubdev_libreact_1:/srv/LibreCat/`
