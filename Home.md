@@ -1,0 +1,55 @@
+# Introduction 
+
+I used different official and unofficial docker-images as template and built my own:
+    
+* Java JRE-8 (https://github.com/docker-library/openjdk/tree/89851f0abc3a83cfad5248102f379d6a0bd3951a/8-jre)
+* ongoDB (https://github.com/docker-library/mongo/tree/4bb17b336a05ad85c9bf83b103d21529e27e62f9/3.2)
+* elasticsearch (https://github.com/docker-library/elasticsearch/tree/master/1.7)
+* LibreCat (https://github.com/LibreCat/LibreCat)
+* MySQL 5.5 (https://github.com/docker-library/mysql/tree/f7a67d7634a68d319988ad6f99729bfeaa84ceb2/5.5)
+
+# Installation
+In order to install the dockerized LibreCat, you need to install docker-engine and docker-compose on your system. There are comprehensive instruction on the homepage of docker itself:
+
+* Install docker: https://docs.docker.com/engine/installation/* 
+* Install docker-compse: https://docs.docker.com/compose/install/
+
+Now you can get everything from the github:
+
+`$ git clone https://github.com/subugoe/pub_dev`
+
+`$ cd pub_dev`
+
+In this step you need to decide how to proceed.
+##  Develeopment (stepwise)
+In order to make the development faster, we decided to break-apart the Dockerfiles. With this, before you use docker-compose to start the bundle, you need to first create a Base-Image of it:
+
+Note: If you create the Base image under another name, you should just change the From-line in Dockerfile to the proper Image-Name.
+
+`$ docker build --tag librecat_base --force-rm -f Dockerfile_Base .`
+
+`$ docker build --tag pubdev_librecat --force-rm -f Dockerfile_Dev .`
+
+`$ docker-compose up`
+
+Now, if there would be any changes, you just need to rebuild the last images:
+
+`$ docker build --no-cache --tag pubdev_librecat --force-rm -f Dockerfile_Dev .`
+
+## Onetime Run
+Obviously you could still do everything in one single step:
+
+`$ docker build --no-cache --tag pubdev_librecat --force-rm -f Dockerfile_Full .`
+
+NOTE: Remember to change the MYSQL_PASSWORD and/or MYSQL_ROOT_PASSWORD to something else before you put the bundle online.
+
+# Work with the container
+You can take a look at original docker documentation here: https://docs.docker.com/engine/reference/commandline/cli/
+
+Here are some simple hints:
+* To access the environment inside docker you use `docker exec` command, like:
+
+`$ docker exec -tiu root pubdev_librecat_1 bash`
+* You can always copy files into container from host system and vice versa:
+
+`$ docker cp myfile.txt pubdev_libreact_1:/srv/LibreCat/`
