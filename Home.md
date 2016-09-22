@@ -47,14 +47,3 @@ Obviously you could still do everything in one single step:
 `$ docker build --no-cache --tag pubdev_librecat --force-rm -f Dockerfile_Full .`
 
 _**NOTE**_: Remember to change the **MYSQL_PASSWORD** and/or **MYSQL_ROOT_PASSWORD** to something else before you put the bundle online.
-
-# Work with the container
-You can take a look at original [docker command line documentation](https://docs.docker.com/engine/reference/commandline/cli/)
-
-Here are some simple hints:
-* To access the environment inside docker you use `docker exec` command, like:
-
-`$ docker exec --tty --interactive --user root pubdev_librecat_1 bash`
-* You can always copy files into container from host system and vice versa:
-
-`$ docker cp myfile.txt pubdev_libreact_1:/srv/LibreCat/`
