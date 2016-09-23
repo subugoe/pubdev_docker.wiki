@@ -18,7 +18,7 @@ Now you can get everything from the github:
 
 ```
 $ git clone https://github.com/subugoe/docker_pubdev
-$ mv docker_pubdev pub_dev
+$ mv pubdev_docker pub_dev
 $ cd pub_dev
 ```
 
