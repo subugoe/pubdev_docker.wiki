@@ -29,7 +29,7 @@ _**NOTE**_: If you create the Base image under another name, you should just cha
 ```
 $ docker build --tag librecat_base --no-cache --force-rm -f Dockerfile_Base .
 $ docker build --tag pubdev_librecat --no-cache --force-rm -f Dockerfile_Dev .
-$ docker-compose up --detach
+$ docker-compose up -d
 ```
 Now, if there would be any changes, you just need to rebuild the last images:
 
