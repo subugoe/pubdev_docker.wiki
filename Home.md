@@ -17,9 +17,8 @@ In order to install the dockerized LibreCat, you need to install docker-engine a
 Now you can get everything from the github:
 
 ```
-$ git clone https://github.com/subugoe/docker_pubdev
-$ mv pubdev_docker pub_dev
-$ cd pub_dev
+$ git clone https://github.com/subugoe/docker_pubdev pubdev
+$ cd pubdev
 ```
 
 In this step you need to decide how to proceed.
