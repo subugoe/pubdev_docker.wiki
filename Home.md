@@ -53,7 +53,7 @@ $ vi docker-entrypoint.sh
 # ./index.sh drop
 # ./index.sh create
 ```
-Now you need to make sure, that you run this new file instead of the one contained in your container. Please make sure to comment in both line in file:
+Now you need to make sure, that you run this new file instead of the one contained in your container. Please make sure to comment in both lines in `yml`-file:
 ```
 $ vi docker-compose.yml
 volumes:
