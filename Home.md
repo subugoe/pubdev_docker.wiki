@@ -27,8 +27,8 @@ In order to make the development faster, we decided to break-apart the Dockerfil
 
 _**NOTE**_: If you create the Base image under another name, you should just change the From-line in Dockerfile to the proper Image-Name.
 ```
-$ docker build --tag librecat_base --force-rm -f Dockerfile_Base .
-$ docker build --tag pubdev_librecat --force-rm -f Dockerfile_Dev .
+$ docker build --tag librecat_base --no-cache --force-rm -f Dockerfile_Base .
+$ docker build --tag pubdev_librecat --no-cache --force-rm -f Dockerfile_Dev .
 $ docker-compose up --detach
 ```
 Now, if there would be any changes, you just need to rebuild the last images:
