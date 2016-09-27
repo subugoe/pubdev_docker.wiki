@@ -57,5 +57,5 @@ Now you need to make sure, that you run this new file instead of the one contain
 ```
 $ vi docker-compose.yml
 volumes:
-  - "/path/to/local/deposit/docker-entrypoint.sh:/srv/LibreCat/entrypoint.sh"
+  - "/path/to/local/deposit/docker-entrypoint.sh:/srv/LibreCat/docker-entrypoint.sh"
 ```
