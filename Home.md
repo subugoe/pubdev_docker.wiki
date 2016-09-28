@@ -59,3 +59,8 @@ $ vi docker-compose.yml
 volumes:
   - "/path/to/local/deposit/docker-entrypoint.sh:/srv/LibreCat/docker-entrypoint.sh"
 ```
+
+## Not SUB Goettinge
+If you not want to use the `goettingen-layer`, you should process as follow:
+* remove the git-clone:
+* download all 3-files from `goefis/config` and map them accordingly in `docker-compose.yml` and correct the `docker-entrypoint.sh` file.
