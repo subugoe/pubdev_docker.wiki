@@ -46,19 +46,28 @@ Obviously you could still do everything in one single step:
 _**NOTE**_: Remember to change the **MYSQL_PASSWORD** and/or **MYSQL_ROOT_PASSWORD** to something else before you put the bundle online.
 
 ## Permanent data import
-once you imported your data into database and created indexes as well, you make sure you do not need to redo the step every time you restart your bundle. For that you need to edit `docker-entrypoint.sh` file and comment out these lines:
+Before you import your data into database and created indexes as well, you need to make sure you not need redo the step every time you restart docker-bundle. For that there are some steps neccassary. First you make sure to comment in these lines in `docker-compose.yml` file:
+```
+$ vi docker-compose.yml
+--> librecat section
+volumes:
+  - "/path/to/local/deposit/docker-entrypoint.sh:/srv/LibreCat/docker-entrypoint.sh"
+--> mysql section
+volumes:
+  - "/path/to/local/deposit/mysql:/var/lib/mysql"
+--> elasticsearch section
+volumes:
+  - "/path/to/local/deposit/index:/usr/share/elasticsearch/data"
+```
+After you are done with import, you need to make sure that your data stays there without being replaced or destroyed. Thus you need to comment out these lines in your `docker-entrypoint.sh`file:
 ```
 $ vi docker-entrypoint.sh
 #  mysql -u $MYSQL_USERNAME --password=$MYSQL_ROOT_PASSWORD -h mysqldb < mysql-init.sql
 # ./index.sh drop
 # ./index.sh create
 ```
-Now you need to make sure, that you run this new file instead of the one contained in your container. Please make sure to comment in both lines in `yml`-file:
-```
-$ vi docker-compose.yml
-volumes:
-  - "/path/to/local/deposit/docker-entrypoint.sh:/srv/LibreCat/docker-entrypoint.sh"
-```
+
+**NOTE** The better solution would be to use data-containers for storage which will be available soon.
 
 ## Not SUB Goettinge
 If you not want to use the `goettingen-layer`, you should process as follow:
