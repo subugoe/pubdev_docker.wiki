@@ -73,3 +73,24 @@ $ vi docker-entrypoint.sh
 If you not want to use the `goettingen-layer`, you should process as follow:
 * remove the git-clone:
 * download all 3-files from `goefis/config` and map them accordingly in `docker-compose.yml` and correct the `docker-entrypoint.sh` file.
+
+# Error Messages/Warnings
+* **_elasticsearch_1  | [\<DATE\> \<TIME\>][INFO ][cluster.routing.allocation.decider] [...] low disk watermark [85%] exceeded on [dK7NVwS1RSazGo4oGy78bA][...] free: xx.xgb[xx.x%], replicas will not be assigned to this node_**
+
+Inside `pubdev_librecat_1` create a script i.e. `cat > curlset` and make it executable with `chomd +x curlset`. Here are the contents of the script:
+```
+curl -XPUT searchnode:9200/settings -d '{
+    "transient" : {
+        "cluster.routing.allocation.disk.watermark.low" : "80%",
+        "cluster.routing.allocation.disk.watermark.high" : "10gb",
+        "cluster.info.update.interval" : "1m"
+    }
+}'
+```
+This way you let index to grow at most to 10gb, if it is not enough, change the number to a higher one like 20gb  or more, depends on the freesapce on your disk.
+
+afterwards just run the script with the command:
+```
+/bin/sh ./curlset
+```
+If it runs properly, you get back: **`{"acknowledged":true}`**
