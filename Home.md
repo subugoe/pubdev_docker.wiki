@@ -33,7 +33,7 @@ $ docker-compose up -d
 ```
 Now, if there would be any changes, you just need to rebuild the last images:
 
-`$ docker build --no-cache --tag pubdev_librecat --force-rm -f Dockerfile_Dev .`
+`$ docker build --no-cache --tag librecat --force-rm -f Dockerfile_Dev .`
 
 Remember to kill everything if you are done with:
 
