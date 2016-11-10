@@ -37,13 +37,13 @@ Remember to kill everything if you are done with:
 
   The next step is to set up a debug configuration as in the screenshot.
 
-![Camelcade configuration](https://github.com/subugoe/pubdev_docker/tree/master/docs/img/Camelcade.png?raw=true)
+![Camelcade configuration](https://github.com/subugoe/pubdev_docker/blob/master/docs/img/Camelcade.png)
 
   Make sure, that 'Single Instance only' is set, enabling non-interactive debugging allows you to suspend the execution at any point, if you take the Docker bundle as provided, the remote project root is `/srv/LibreCat/`, the remote process will wait for the debugger to attach, the host will be 'localhost' and the port is '5005'.  
 
   Then start the bundle with a modified call of `docker-compose`:
 
-    $ docker-compose -f docker-compose.yml -f docker-compose.dev.yml up 
+    $ docker-compose -f docker-compose.yml -f docker-compose_dev.yml up 
 
   After that wait until you see a line that the debugger is waiting for connections and launch the debug configuration from IntelliJ IDEA (screenshot above). You should see the position where the execution of the scripts starts.
   
