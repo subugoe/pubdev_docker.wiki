@@ -23,62 +23,8 @@ $ cd pubdev
 
 In this step you need to decide how to proceed.
 
-##  Development (stepwise)
-In order to make the development faster, we decided to break-apart the Dockerfiles. With this, before you use docker-compose to start the bundle, you need to first create a Base-Image of it:
-
-_**NOTE**_: If you create the Base image under another name, you should just change the From-line in Dockerfile to the proper Image-Name.
-```
-$ docker build --tag librecat_base --no-cache --force-rm -f Dockerfile_Base .
-$ docker build --tag librecat --no-cache --force-rm -f Dockerfile_Dev .
-$ docker-compose up -d
-```
-Now, if there would be any changes, you just need to rebuild the last images:
-
-`$ docker build --no-cache --tag librecat --force-rm -f Dockerfile_Dev .`
-
-Remember to kill everything if you are done with:
-
-`$ docker-compose down`
-
-### Setup the workflow
-
-  To speed up the build of a development container, which only contains Goettingen specific changes, there are now two Docker images, a base image and a dev image.
-  **You need to keep in mind, that you need to rebuild both images if you want to pull in changes made to the master branch of LibreCat.**
-  the first two steps is a above, compile and create the images.
-
-  Afterwards you might start the bundle without any debugger support.
-
-    $ docker-compose up
-
-### Using a debugger
-
-  You can also attach a IDE with Perl debugger, currently the [Camelcade Debugger](https://github.com/Camelcade) is supported, we recommend [IntelliJ IDEA](https://www.jetbrains.com/idea/)
-  
-  First you need to set up the source files, to do the you just need to run a script which pulls together the sources and Perl modules from GitHub and CPAN in a structure similar to the one inside the container. You just need to run, make sure you have `cpanm` on path:
-
-    $ ./setup-dev.sh
-
-  **Keep in mind that you need to rerun this script if you build a need base image with a newer checkout of the Librecat master branch.** After this you need to follow the instruchtions for setting up a new project in the [Camelcade Wiki](https://github.com/Camelcade/Perl5-IDEA/wiki/Getting-started:-IntelliJ-IDEA). Use this directory as the root for the new project and create a module with the contents of the `src` subdirectory populated by the script.
-
-  The next step is to set up a debug configuration as in the screenshot.
-
-![Camelcade configuration](https://github.com/subugoe/pubdev_docker/tree/master/docs/img/Camelcade.png?raw=true)
-
-  Make sure, that 'Single Instance only' is set, enabling non-interactive debugging allows you to suspend the execution at any point, if you take the Docker bundle as provided, the remote project root is `/srv/LibreCat/`, the remote process will wait for the debugger to attach, the host will be 'localhost' and the port is '5005'.  
-
-  Then start the bundle with a modified call of `docker-compose`:
-
-    $ docker-compose -f docker-compose.yml -f docker-compose.dev.yml up 
-
-  After that wait until you see a line that the debugger is waiting for connections and launch the debug configuration from IntelliJ IDEA (screenshot above). You should see the position where the execution of the scripts starts.
-  
-  The first debugger connection used to stop inside `carton`, but now we are getting directly into `Plack`.
-
-## TODO list
-
-  * Currently the debugger seems to be stuck in the frameworks, even we are now capable to get directly into `Plack`.
-
-## Onetime Run
+##1. [Development (stepwise)](../Development)
+##2. Onetime Run
 Obviously you could still do everything in one single step:
 
 `$ docker build --no-cache --tag pubdev_librecat --force-rm -f Dockerfile_Full .`
