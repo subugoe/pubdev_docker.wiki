@@ -3,7 +3,6 @@
 I used different official and unofficial docker-images as template and built my own:
     
 * [Java JRE-8](https://github.com/docker-library/openjdk/tree/89851f0abc3a83cfad5248102f379d6a0bd3951a/8-jre)
-* [MongoDB](https://github.com/docker-library/mongo/tree/4bb17b336a05ad85c9bf83b103d21529e27e62f9/3.2)
 * [Elasticsearch 1.x](https://github.com/docker-library/elasticsearch/tree/master/1.7)
 * [LibreCat](https://github.com/LibreCat/LibreCat)
 * [MySQL 5.5](https://github.com/docker-library/mysql/tree/f7a67d7634a68d319988ad6f99729bfeaa84ceb2/5.5)
@@ -29,7 +28,7 @@ Obviously you could still do everything in one single step:
 
 `$ docker build --no-cache --tag pubdev_librecat --force-rm -f Dockerfile_Full .`
 
-_**NOTE**_: Remember to change the **MYSQL_PASSWORD** and/or **MYSQL_ROOT_PASSWORD** to something else before you put the bundle online.
+_**NOTE**_: Remember to change the data in `conf/local.env` accordingly before you start the bundle.
 
 ## Permanent data import
 Before you import your data into database and created indexes as well, you need to make sure you not need redo the step every time you restart docker-bundle. For that there are some steps neccassary. First you make sure to comment in these lines in `docker-compose.yml` file:
@@ -56,9 +55,9 @@ $ vi docker-entrypoint.sh
 **NOTE** The better solution would be to use data-containers for storage which will be available soon.
 
 ## Not SUB Goettinge
-If you not want to use the `goettingen-layer`, you should process as follow:
-* remove the git-clone:
-* download all 3-files from `goefis/config` and map them accordingly in `docker-compose.yml` and correct the `docker-entrypoint.sh` file.
+If you not want to use the `goettingen-layer`, correct these two lines:
+* git checkout 0.01_felix ---> einfach auskommentieren
+* git clone https://github.com/subugoe/goefis ${LOCAL_LAYER} ---> change the url to your own repository.
 
 # Error Messages/Warnings
 * **_elasticsearch_1  | [\<DATE\> \<TIME\>][INFO ][cluster.routing.allocation.decider] [...] low disk watermark [85%] exceeded on [dK7NVwS1RSazGo4oGy78bA][...] free: xx.xgb[xx.x%], replicas will not be assigned to this node_**
