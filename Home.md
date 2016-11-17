@@ -23,12 +23,20 @@ $ cd pubdev
 In this step you need to decide how to proceed.
 
 ##1. [Development (stepwise)](../Development)
-##2. Onetime Run
+##2. Onetime Build
 Obviously you could still do everything in one single step:
 
 `$ docker build --no-cache --tag pubdev_librecat --force-rm -f Dockerfile_Full .`
 
 _**NOTE**_: Remember to change the data in `conf/local.env` accordingly before you start the bundle.
+
+## Run
+In order to make the whole bundle together, you need to run it with `docker-compose`. There are two options to do so:
+ 1. Build everything:
+`$ docker-compose up -d`
+
+ 2. Build LibreCat, pull the rest from Internet:
+`$ docker-compose -f docker-compose_web.yml up -d`
 
 ## Permanent data import
 Before you import your data into database and created indexes as well, you need to make sure you not need redo the step every time you restart docker-bundle. For that there are some steps neccassary. First you make sure to comment in these lines in `docker-compose.yml` file:
