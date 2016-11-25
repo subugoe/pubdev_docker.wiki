@@ -39,7 +39,9 @@ In order to make the whole bundle together, you need to run it with `docker-comp
 `$ docker-compose -f docker-compose_web.yml up -d`
 
 ## Permanent data import
-Before you import your data into database and created indexes as well, you need to make sure you not need redo the step every time you restart docker-bundle. For that there are some steps neccassary. First you make sure to comment in these lines in `docker-compose.yml` file:
+Before you import your data into database and created indexes as well, you need to make sure you not need redo the step every time you restart docker-bundle. For that there are some steps necessary. The steps are describes as follow:
+
+First you make sure to comment in these lines in `docker-compose.yml` file:
 ```
 $ vi docker-compose.yml
 --> librecat section
@@ -60,7 +62,7 @@ $ vi docker-entrypoint.sh
 # ./index.sh create
 ```
 
-**NOTE** The better solution would be to use data-containers for storage which will be available soon.
+**NOTE** The Steps are already integrated to the `docker-compose` files. Just make sure that the user `librecat:librecat` has enough permissions to write into local Log-folder.
 
 ## Not SUB-Goettingen
 If you not want to use the `goettingen-layer`, correct these two lines:
