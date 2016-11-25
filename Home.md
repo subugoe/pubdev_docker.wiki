@@ -64,8 +64,8 @@ $ vi docker-entrypoint.sh
 
 ## Not SUB-Goettingen
 If you not want to use the `goettingen-layer`, correct these two lines:
-* git checkout 0.01_felix ---> einfach auskommentieren
-* git clone https://github.com/subugoe/goefis ${LOCAL_LAYER} ---> change the url to your own repository.
+* **`Dockerfile_Base`**: git checkout 0.01_felix ---> just comment this line out
+* **`Dockerfile_Dev`**: git clone https://github.com/subugoe/goefis ${LOCAL_LAYER} ---> change the url to your own repository.
 
 # Error Messages/Warnings
 * **_elasticsearch_1  | [\<DATE\> \<TIME\>][INFO ][cluster.routing.allocation.decider] [...] low disk watermark [85%] exceeded on [dK7NVwS1RSazGo4oGy78bA][...] free: xx.xgb[xx.x%], replicas will not be assigned to this node_**
