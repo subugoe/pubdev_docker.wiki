@@ -62,7 +62,7 @@ $ vi docker-entrypoint.sh
 
 **NOTE** The better solution would be to use data-containers for storage which will be available soon.
 
-## Not SUB Goettinge
+## Not SUB-Goettingen
 If you not want to use the `goettingen-layer`, correct these two lines:
 * git checkout 0.01_felix ---> einfach auskommentieren
 * git clone https://github.com/subugoe/goefis ${LOCAL_LAYER} ---> change the url to your own repository.
