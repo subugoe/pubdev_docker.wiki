@@ -22,7 +22,7 @@ $ cd pubdev
 
 In this step you need to decide how to proceed.
 
-##1. [Development (stepwise)](../Development)
+##1. [Development (stepwise)](./Development)
 ##2. Onetime Build
 Obviously you could still do everything in one single step:
 
