@@ -13,6 +13,14 @@ $ docker exec --tty --interactive --user root pubdev_librecat_1 bash
 ```
 $ docker cp myfile.txt pubdev_libreact_1:/srv/LibreCat/
 ```
+## [--tag](https://docs.docker.com/engine/reference/commandline/build/#tag-image--t)
+Please consider too always use this option according to your build. In this project, the second images is been built based on the first one, and `docker-compose` uses the second one. So if you don't want to make a lot of changes in too many files, just make sure you use the tags specified in this wiki.
+
+## [--force-rm](https://docs.docker.com/engine/reference/commandline/build/)
+During the build for every line in a _Dockerfile_, docker creats a temporary container. This option, though it is set per default, makes sure, that these containers are all removed after each layer is successfully been built.
+
+## [--no-cache](https://docs.docker.com/engine/reference/commandline/build/)
+If you are testing building an Image, or you want to build it only once, you may want to use this option. With this option you make sure to build every single layer anew. But if you just made a simple change in one part of your _Dockerfile_ and you want to rebuild it, you could remove this option and reuse the already created layers and therefor save time by not rebuilding them again.
 
 # docker-compose
 You can take a look at original [compose file references](https://docs.docker.com/compose/compose-file/)
