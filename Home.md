@@ -89,3 +89,8 @@ afterwards just run the script with the command:
 /bin/sh ./curlset
 ```
 If it runs properly, you get back: **`{"acknowledged":true}`**
+* **librecat_1       | ERROR 1045 (28000): Access denied for user 'librecat'@'172.19.0.4' (using password: YES)**
+There is problem with access rights on the local folders, which is been mounted into container. You need to either change the owner ship of the local log-folder `~/librecat-logs` or simply remove it/comment it out from `docker-compose.yml`. If you decide to change the ownership, you can try with this line (in linux):
+```
+ $ sudo chown -R 5000 ~/librecat-logs
+```
