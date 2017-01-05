@@ -66,7 +66,7 @@ $ vi docker-entrypoint.sh
 
 ## Not SUB-Goettingen
 If you not want to use the `goettingen-layer`, correct these two lines:
-* **`Dockerfile_Base`**: git checkout 0.01_felix ---> just comment this line out
+* <s>**`Dockerfile_Base`**: git checkout 0.01_felix ---> just comment this line out</s>
 * **`Dockerfile_Dev`**: git clone https://github.com/subugoe/goefis ${LOCAL_LAYER} ---> change the url to your own repository.
 
 # Error Messages/Warnings
