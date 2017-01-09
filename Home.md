@@ -26,7 +26,7 @@ In this step you need to decide how to proceed.
 ##2. Onetime Build
 Obviously you could still do everything in one single step:
 
-`$ docker build --no-cache --tag pubdev_librecat --force-rm -f Dockerfile_Full .`
+`$ docker build --no-cache --tag librecat --force-rm -f Dockerfile_Full .`
 
 _**NOTE**_: If your DBMS is been hosted somewhere else or you use it with different settings, remember to change the data in `conf/local.env` accordingly before you start the bundle.
 
