@@ -24,9 +24,16 @@ In this step you need to decide how to proceed.
 
 ##1. [Development (stepwise)](./Development)
 ##2. Onetime Build
-Obviously you could still do everything in one single step:
+Obviously you could still do everything in one single step. In order to do so, you need to build a single `Dockerfile` from the combination of the other two:
 
-`$ docker build --no-cache --tag librecat --force-rm -f Dockerfile_Full .`
+```
+$ ./full_build.sh
+$ docker build --no-cache --tag librecat --force-rm .
+```
+Alternatively, after creating the `Dockerfile`, you could pass the **LibreCat Core Version** via an argument during the build. This is the case, ONLY if you want to build a different version (not 0.04)
+```
+$ docker build --no-cache --tag librecat --build-args LIBRECAT_VERSION=0.01_felix --force-rm .
+```
 
 _**NOTE**_: If your DBMS is been hosted somewhere else or you use it with different settings, remember to change the data in `conf/local.env` accordingly before you start the bundle.
 
@@ -65,8 +72,7 @@ $ vi docker-entrypoint.sh
 **NOTE** The Steps are already integrated to the `docker-compose` files. Just make sure that the user `librecat:librecat` has enough permissions to write into local Log-folder.
 
 ## Not SUB-Goettingen
-If you not want to use the `goettingen-layer`, correct these two lines:
-* <s>**`Dockerfile_Base`**: git checkout 0.01_felix ---> just comment this line out</s>
+If you not want to use the `goettingen-layer`, remember to give the location of your own layer:
 * **`Dockerfile_Dev`**: git clone https://github.com/subugoe/goefis ${LOCAL_LAYER} ---> change the url to your own repository.
 
 # Error Messages/Warnings
