@@ -9,7 +9,9 @@ $ docker-compose up -d
 ```
 Now, if there would be any changes, you just need to rebuild the last images:
 
-`$ docker build --no-cache --tag librecat --force-rm -f Dockerfile_Dev .`
+```
+$ docker build --no-cache --tag librecat --force-rm -f Dockerfile_Dev .
+```
 
 Alternatively, you could pass the **LibreCat Core Version** via an argument during the build. This is the case, ONLY if you want to build a different version (not 0.04 for master and 0.05 for dev)
 ```
@@ -18,7 +20,9 @@ $ docker build --no-cache --tag librecat_base --build-args LIBRECAT_VERSION=0.01
 
 Remember to kill everything if you are done with:
 
-`$ docker-compose down`
+```
+$ docker-compose down
+```
 
 ### Setup the workflow
 
@@ -28,7 +32,9 @@ Remember to kill everything if you are done with:
 
   Afterwards you might start the bundle without any debugger support.
 
+```
     $ docker-compose up
+```
 
 ### Using a debugger
 
@@ -36,7 +42,9 @@ Remember to kill everything if you are done with:
   
   First you need to set up the source files, to do the you just need to run a script which pulls together the sources and Perl modules from GitHub and CPAN in a structure similar to the one inside the container. You just need to run, make sure you have `cpanm` on path:
 
+```
     $ ./setup-dev.sh
+```
 
   **Keep in mind that you need to rerun this script if you build a need base image with a newer checkout of the Librecat master branch.** After this you need to follow the instruchtions for setting up a new project in the [Camelcade Wiki](https://github.com/Camelcade/Perl5-IDEA/wiki/Getting-started:-IntelliJ-IDEA). Use this directory as the root for the new project and create a module with the contents of the `src` subdirectory populated by the script.
 
@@ -48,7 +56,7 @@ Remember to kill everything if you are done with:
 
   Then start the bundle with a modified call of `docker-compose`:
 
-    $ docker-compose -f docker-compose.yml -f docker-compose_dev.yml up 
+    `$ docker-compose -f docker-compose.yml -f docker-compose_dev.yml up`
 
   After that wait until you see a line that the debugger is waiting for connections and launch the debug configuration from IntelliJ IDEA (screenshot above). You should see the position where the execution of the scripts starts.
   
@@ -57,22 +65,55 @@ Remember to kill everything if you are done with:
 ## Patch-workflow for keeping the layer thin **(proposal)**
 
   The current `dev` branch contains a script called `robonils.sh`(might be renamed if the approach will be used), which can apply patches to LibreCat during the build of `Dockerfile_Dev`. The intended Workglow as follows:
-
+### Basic Workflow
 1. Checkout the current Master of LibreCat
+
+```
     $ git clone https://github.com/LibreCat/LibreCat.git
+```
 
 2. Create a local branch, it wouldn't not used to commit changes, but to have a reference point for a set of chances related to one issue. It is recommended to name the branch related to the issue it should be fixed. To create and checkout a branch the following can be used (the `cd LibreCat` is implied):
+
+```
     $ git checkout -b issue-1
+```
 
 3. Do your changes. (No example provided)
 
 4. After you solved the issue create a patch file which contains the differences against the master branch:
 
 5. Add the resulting patch to the patches directory of [this](https://github.com/subugoe/pubdev_docker) project.
+
+```
     $ git add patches/issue-1.patch
     $ git commit patches/issue-1.patch -m "Finally! I've did solved ugly #1"
+```
 
 6. Rebuild the `Dockerfile_Dev`
+
+```
+    $ docker build --tag librecat --no-cache --force-rm -f Dockerfile_Dev .
+```
+
+### Workflow for new versions of LibreCat
+
+1. Either update the `Dockerfile_Base`and increase the version number for LibreCat and rebuild:
+
+```
+    $ docker build --tag librecat_base --no-cache --force-rm -f Dockerfile_Base .
+```
+
+  Or specify a version to be used on the command line:
+ 
+```
+    $ docker build --no-cache --tag librecat_base --build-args LIBRECAT_VERSION=0.01_felix --force-rm -f Dockerfile_Base .
+```
+
+2. Rebuild the `Dockerfile_Dev`
+
+```
+    $ docker build --tag librecat --no-cache --force-rm -f Dockerfile_Dev .
+```
 
 ## TODO list
 
