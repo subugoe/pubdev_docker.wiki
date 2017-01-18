@@ -121,9 +121,11 @@ $ docker-compose down
 
 * 3) Check if the build ran completely. If your patches are conflicting with changes made to the core the build will just fail. `robonils.sh`currently doesn't even tries to find fuzzy replacements.
 
-4. If a patch fails rework it based on a current version and re-add it using the workflow above.
+* 4) If a patch fails rework it based on a current version and re-add it using the workflow above.
 
 ### Technical background
+
+During the build of `Dockerfile_Dev` the Dockerfile copies everything in `patches`to the root directory of it's LibreCat installation and starts the script `robonils.sh`. This applies all patches and creates backups, all changed files are copied into our local layer directory and the backups will be restored. This way, there is always a clean core and thin layer which is partly constructed during the build time.
 
 ## TODO list
 
