@@ -115,6 +115,12 @@ $ docker-compose down
     $ docker build --tag librecat --no-cache --force-rm -f Dockerfile_Dev .
 ```
 
+3. Check if the build ran completely. If your patches are conflicting with changes made to the core the build will just fail. `robonils.sh`currently doesn't even tries to find fuzzy replacements.
+
+4. If a patch fails rework it based on a current version and re-add it using the workflow above.
+
+### Technical background
+
 ## TODO list
 
   * Currently the debugger seems to be stuck in the frameworks, even we are now capable to get directly into `Plack`.
