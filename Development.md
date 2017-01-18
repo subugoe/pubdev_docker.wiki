@@ -82,6 +82,10 @@ $ docker-compose down
 
 4. After you solved the issue create a patch file which contains the differences against the master branch:
 
+```
+    $ git format-patch master --stdout > issue-1.patch
+```
+
 5. Add the resulting patch to the patches directory of [this](https://github.com/subugoe/pubdev_docker) project.
 
 ```
