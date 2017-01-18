@@ -86,6 +86,12 @@ $ docker-compose down
     $ git format-patch master --stdout > issue-1.patch
 ```
 
+  You can now remove the branch.
+
+```
+    $ git checkout master
+    $ git branch -D issue-1 
+```
 * 5) Add the resulting patch to the patches directory of [this](https://github.com/subugoe/pubdev_docker) project.
 
 ```
