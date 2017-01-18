@@ -54,6 +54,10 @@ Remember to kill everything if you are done with:
   
   The first debugger connection used to stop inside `carton`, but now we are getting directly into `Plack`.
 
+## Patch-workflow for keeping the layer thin **(proposal)**
+
+  The current `dev` branch contains a script called `robonils.sh`(might be renamed if the approach will be used), which can apply patches to LibreCat during the build of `Dockerfile_Dev`.
+
 ## TODO list
 
   * Currently the debugger seems to be stuck in the frameworks, even we are now capable to get directly into `Plack`.
