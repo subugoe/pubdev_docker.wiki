@@ -32,7 +32,7 @@ $ docker build --no-cache --tag librecat --force-rm .
 ```
 Alternatively, after creating the `Dockerfile`, you could pass the **LibreCat Core Version** via an argument during the build. This is the case, ONLY if you want to build a different version (not 0.04)
 ```
-$ docker build --no-cache --tag librecat --build-args LIBRECAT_VERSION=0.01_felix --force-rm .
+$ docker build --no-cache --tag librecat --build-arg LIBRECAT_VERSION=0.01_felix --force-rm .
 ```
 
 _**NOTE**_: If your DBMS is been hosted somewhere else or you use it with different settings, remember to change the data in `conf/local.env` accordingly before you start the bundle.
