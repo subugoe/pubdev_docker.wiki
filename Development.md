@@ -15,7 +15,7 @@ $ docker build --no-cache --tag librecat --force-rm -f Dockerfile_Dev .
 
 Alternatively, you could pass the **LibreCat Core Version** via an argument during the build. This is the case, ONLY if you want to build a different version (not 0.04 for master and 0.05 for dev)
 ```
-$ docker build --no-cache --tag librecat_base --build-args LIBRECAT_VERSION=0.01_felix --force-rm -f Dockerfile_Base .
+$ docker build --no-cache --tag librecat_base --build-arg LIBRECAT_VERSION=0.01_felix --force-rm -f Dockerfile_Base .
 ```
 
 Remember to kill everything if you are done with:
@@ -116,7 +116,7 @@ $ docker-compose down
   Or specify a version to be used on the command line:
  
 ```
-    $ docker build --no-cache --tag librecat_base --build-args LIBRECAT_VERSION=0.01_felix --force-rm -f Dockerfile_Base .
+    $ docker build --no-cache --tag librecat_base --build-arg LIBRECAT_VERSION=0.01_felix --force-rm -f Dockerfile_Base .
 ```
 
 * 2) Rebuild the `Dockerfile_Dev`
