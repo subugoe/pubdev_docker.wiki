@@ -133,7 +133,7 @@ $ docker-compose down
 
 During the build of `Dockerfile_Dev` the Dockerfile copies everything in `patches`to the root directory of it's LibreCat installation and starts the script `robonils.sh`. This applies all patches and creates backups, all changed files are copied into our local layer directory and the backups will be restored. This way, there is always a clean core and thin layer which is partly constructed during the build time. The script will try to apply the patches in the order given by the file system, which is on Ubuntu with GNU ls a sorted order. This way one could make sure that the patches are applied in an intended order by prefixing their names with a number with leading zeros.
 
-The Script als distinguishes between `*.patch` files which will be applied by using `patch` and `*.diff` which will be applied using `git apply`. `*.diff` files are applied with some fuzziness, so changes in white space, should not that easily break a patch.
+The Script als distinguishes between `*.patch` files which will be applied by using `patch` and `*.diff` files which will be applied using `git apply`. `*.diff` files are applied with some fuzziness, so changes in white space, should not that easily break a patch.
 
 ## TODO list
 
