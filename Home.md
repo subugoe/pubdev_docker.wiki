@@ -24,13 +24,15 @@ In this step you need to decide how to proceed.
 
 ##1. [Development (stepwise)](./Development)
 ##2. Onetime Build
+**This approach is deprecated and will be removed in the future!**
+Refer to the development page to create a runable version.
 Obviously you could still do everything in one single step. In order to do so, you need to build a single `Dockerfile` from the combination of the other two:
 
 ```
 $ ./full_build.sh
 $ docker build --no-cache --tag librecat --force-rm .
 ```
-Alternatively, after creating the `Dockerfile`, you could pass the **LibreCat Core Version** via an argument during the build. This is the case, ONLY if you want to build a different version (not 0.04)
+Alternatively, after creating the `Dockerfile`, you could pass the **LibreCat Core Version** via an argument during the build. This is the case, ONLY if you want to build a different version (not 0.1.0)
 ```
 $ docker build --no-cache --tag librecat --build-arg LIBRECAT_VERSION=0.01_felix --force-rm .
 ```
