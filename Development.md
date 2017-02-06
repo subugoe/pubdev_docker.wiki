@@ -138,9 +138,11 @@ The Script als distinguishes between `*.patch` files which will be applied by us
 ### Notes
 * The patches will be applied every time when you build the Dockerfile_Dev.
 * You can make sure in which order they will be applied by prefixing their names with a number with leading zeros.
-> 0001head.patch
-> 0002fix-links.patch
-> 0003remove-ie-notice.diff
+```
+ 0001head.patch
+ 0002fix-links.patch
+ 0003remove-ie-notice.diff
+```
 * They can either have an file name ending like `*.patch` (to be applied with the `patch` command) or `*.diff` to be applied with `git apply`, the later to be used to add binary data. 
 
 ## TODO list
