@@ -17,10 +17,12 @@ for example which ports should be open, reduce the foot print of the image where
 possible or if there should be deployment related processes (backups, data
 transformations). This would be `Dockerfile_Prod`.
 
+this seperation of concerns might also apply to the `docker-compose.yml` file, there already is a `docker-compose_dev.yml`.
+
 Overview
 ========
 
-![Overview](./images/GRO-deployment-and-development.svg)
+![Overview](https://cdn.rawgit.com/wiki/subugoe/pubdev_docker/images/GRO-deployment-and-development.svg)
  
 Requirements
 ============
