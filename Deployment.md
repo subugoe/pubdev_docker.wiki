@@ -20,10 +20,8 @@ transformations). This would be `Dockerfile_Prod`.
 Overview
 ========
 
-![](./images/GRO-deployment-and-development.svg)
-
+![Overview](./images/GRO-deployment-and-development.svg)
  
-
 Requirements
 ============
 
