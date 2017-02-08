@@ -50,7 +50,7 @@ $ docker-compose down
 
   The next step is to set up a debug configuration as in the screenshot.
 
-![Camelcade configuration](https://github.com/subugoe/pubdev_docker/blob/master/docs/img/Camelcade.png)
+![Camelcade configuration](./images/Camelcade.png)
 
   Make sure, that 'Single Instance only' is set, enabling non-interactive debugging allows you to suspend the execution at any point, if you take the Docker bundle as provided, the remote project root is `/srv/LibreCat/`, the remote process will wait for the debugger to attach, the host will be 'localhost' and the port is '5005'.  
 
