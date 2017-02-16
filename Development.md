@@ -144,7 +144,11 @@ The Script als distinguishes between `*.patch` files which will be applied by us
  0003remove-ie-notice.diff
 ```
 * They can either have an file name ending like `*.patch` (to be applied with the `patch` command) or `*.diff` to be applied with `git apply`, the later to be used to add binary data. 
-* You can use `setup-dev.sh` to create a development tree with the patches included. Note, that `setup-dev.sh` will clean your tree (*read: remove all your changes*) before applying patches. Use with caution!
+* You can use `setup-dev.sh` to create a development tree with the patches included. Note, that `setup-dev.sh` will clean your tree (**read: remove all your changes**) before applying patches. Use with caution! You can also specify a directory where the sources should be located. If none is specified it will use `./src` for the LibreCat things.
+Example how to call the script and create a source directory on the same level as the `pubdev_docker` directory:
+```
+bash setup-dev.sh ../librecat
+```
 
 ## TODO list
 
