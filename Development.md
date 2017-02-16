@@ -144,6 +144,7 @@ The Script als distinguishes between `*.patch` files which will be applied by us
  0003remove-ie-notice.diff
 ```
 * They can either have an file name ending like `*.patch` (to be applied with the `patch` command) or `*.diff` to be applied with `git apply`, the later to be used to add binary data. 
+* You can use `setup-dev.sh` to create a development tree with the patches included. Note, that `setup-dev.sh` will clean your tree (*read: remove all your changes*) before applying patches. Use with caution!
 
 ## TODO list
 
