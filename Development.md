@@ -83,7 +83,6 @@ $ docker-compose down
 * 4) After you solved the issue create a patch file which contains the differences against the master branch:
 
 ``` 
-    $ mkdir patches
     $ git format-patch master --stdout > patches/issue-1.patch
 ```
 
