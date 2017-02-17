@@ -78,11 +78,12 @@ $ docker-compose down
     $ git checkout -b issue-1
 ```
 
-* 3) Do your changes. (No example provided)
+* 3) Do your changes and commit them. (No example provided)
 
 * 4) After you solved the issue create a patch file which contains the differences against the master branch:
 
-```
+``` 
+    $ mkdir patches
     $ git format-patch master --stdout > patches/issue-1.patch
 ```
 
