@@ -235,7 +235,7 @@ cd patches
 -   Download the patch with a name created by the schema above
 
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-wget -O 9032fix-citations.diff \ https://github.com/LibreCat/LibreCat/commit/a873e3be0c32d1072156deff47572ab44df7d64f.patch
+wget -O 9032fix-citations.diff https://github.com/LibreCat/LibreCat/commit/a873e3be0c32d1072156deff47572ab44df7d64f.patch
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
  
