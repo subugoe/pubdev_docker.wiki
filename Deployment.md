@@ -25,7 +25,8 @@ Overview
 
 ![Overview](https://cdn.rawgit.com/wiki/subugoe/pubdev_docker/images/GRO-deployment-and-development.svg)
 
-  Requirements ============
+Requirements
+============
 
 Development image
 -----------------
