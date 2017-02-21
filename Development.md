@@ -221,7 +221,10 @@ The patch workflow can also operate on the Perl libraries. One can download
 every commit from GitHub by appending `.patch` to an URL after the commit id.
 There is currently the convention to prefix such patches with 9 and use the
 actual version number of LibreCat for as the next three digits. A patch agains
-version 0.3.2 will be numbered 9032.
+version 0.3.2 will be numbered 9032. This format is required to let
+`robonils.sh` know whether a patch depends on a version or should be applied
+always. These type of patches should work only for one version. The number might
+collide, but that isn’t a problem yet.
 
 -   Change to the `patches` directory.
 
