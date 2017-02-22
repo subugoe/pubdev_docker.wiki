@@ -82,7 +82,8 @@ Updating
 =========
 
 The Updating on the server is done with the following commands. Make sure, that
-a `git pull` doesn’t overwrite deployment related settings:
+a `git pull` doesn’t overwrite deployment related settings, like configuration
+of connections to external services (like LDAP and MySQL):
 
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
  git pull -s ours
@@ -97,5 +98,6 @@ docker build --tag librecat --no-cache --force-rm -f Dockerfile_Prod .
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+docker-compose -f docker-compose_Prod.yml down
 docker-compose -f docker-compose_Prod.yml up –d      
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
