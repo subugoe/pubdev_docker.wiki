@@ -10,6 +10,7 @@ $ docker build --tag librecat_base --no-cache --force-rm -f Dockerfile_Base .
 $ docker build --tag librecat --no-cache --force-rm -f Dockerfile_Dev .
 $ docker-compose up -d
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
 (One can speed up thing by omitting the `--no-cache` argument.)
 
 Now, if there would be any changes, you just need to rebuild the last images:
@@ -24,6 +25,14 @@ version (now 0.4 for master and 0.05 for dev)
 
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 $ docker build --no-cache --tag librecat_base --build-arg LIBRECAT_VERSION=0.3.2 --force-rm -f Dockerfile_Base .
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+It is also possible to pass the **LibreCat repository location**, this might be
+useful to use your own cloned repository to these something that you plan to get
+merged as pull request.
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+$ docker build --no-cache --tag librecat_base --build-arg LIBRECAT_LOCATION=https://github.com/LibreCat/LibreCat.git --force-rm -f Dockerfile_Base .
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Remember to kill everything if you are done with:
