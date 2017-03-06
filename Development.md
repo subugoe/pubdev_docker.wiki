@@ -10,6 +10,7 @@ $ docker build --tag librecat_base --no-cache --force-rm -f Dockerfile_Base .
 $ docker build --tag librecat --no-cache --force-rm -f Dockerfile_Dev .
 $ docker-compose up -d
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+(One can speed up thing by omitting the `--no-cache` argument.)
 
 Now, if there would be any changes, you just need to rebuild the last images:
 
@@ -19,7 +20,7 @@ $ docker build --no-cache --tag librecat --force-rm -f Dockerfile_Dev .
 
 Alternatively, you could pass the **LibreCat Core Version** via an argument
 during the build. This is the case, ONLY if you want to build a different
-version (now 0.3.2 for master and 0.05 for dev)
+version (now 0.4 for master and 0.05 for dev)
 
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 $ docker build --no-cache --tag librecat_base --build-arg LIBRECAT_VERSION=0.3.2 --force-rm -f Dockerfile_Base .
