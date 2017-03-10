@@ -91,8 +91,11 @@ of connections to external services (like LDAP and MySQL):
 
 Keep in mind that you should use the deployment oriented commands on the server:
 
-(first build the base image)
-
+First build the base image.
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+docker build --tag librecat_base --no-cache --force-rm -f Dockerfile_Base .
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Then the production image.
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 docker build --tag librecat --no-cache --force-rm -f Dockerfile_Prod .  
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -101,3 +104,5 @@ docker build --tag librecat --no-cache --force-rm -f Dockerfile_Prod .
 docker-compose -f docker-compose_Prod.yml down
 docker-compose -f docker-compose_Prod.yml up –d      
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Then you can enter the running system and add the data needed.
