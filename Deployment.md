@@ -102,7 +102,7 @@ docker build --tag librecat --no-cache --force-rm -f Dockerfile_Prod .
 
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 docker-compose -f docker-compose_Prod.yml down
-docker-compose -f docker-compose_Prod.yml up –d      
+docker-compose -f docker-compose_Prod.yml up -d      
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Then you can enter the running system and add the data needed.
