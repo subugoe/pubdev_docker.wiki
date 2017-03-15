@@ -21,10 +21,10 @@ $ docker build --no-cache --tag librecat --force-rm -f Dockerfile_Dev .
 
 Alternatively, you could pass the **LibreCat Core Version** via an argument
 during the build. This is the case, ONLY if you want to build a different
-version (now 0.5.1 for master and 0.05 for dev)
+version (now 0.5.2 for master and 0.05 for dev)
 
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-$ docker build --no-cache --tag librecat_base --build-arg LIBRECAT_VERSION=0.3.2 --force-rm -f Dockerfile_Base .
+$ docker build --no-cache --tag librecat_base --build-arg LIBRECAT_VERSION=0.5.2 --force-rm -f Dockerfile_Base .
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 It is also possible to pass the **LibreCat repository location**, this might be
