@@ -106,3 +106,7 @@ docker-compose -f docker-compose_Prod.yml up -d
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Then you can enter the running system and add the data needed.
+
+Data Handling and configuration
+===============================
+Since this topic relate to Göttingen specific things, like database settings and personal data, this is in the [GWDG GitLab](https://gitlab.gwdg.de/sub-gro/data/wikis/data-import-to-production-system).
